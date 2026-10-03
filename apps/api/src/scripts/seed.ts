@@ -427,14 +427,17 @@ export default async function seedDemoData({ container }: ExecArgs) {
     ["pink", "Pink"],
     ["multi", "Multicolor"],
   ];
+  // The first colour named in the colourway wins ("Red and Black" -> Red).
   const mapColor = (colorway: string) => {
     const c = colorway.toLowerCase();
+    let best: { index: number; color: string } | undefined;
     for (const [keyword, color] of COLOR_KEYWORDS) {
-      if (c.includes(keyword)) {
-        return color;
+      const index = c.search(new RegExp(`\\b${keyword}\\b`));
+      if (index !== -1 && (!best || index < best.index)) {
+        best = { index, color };
       }
     }
-    return "Multicolor";
+    return best?.color ?? "Multicolor";
   };
   const conditionForIndex = (index: number) =>
     ["New", "New", "New", "Like New", "Used"][index % 5];
@@ -535,7 +538,7 @@ export default async function seedDemoData({ container }: ExecArgs) {
           name: sellerConfig.name,
           email: sellerConfig.email,
           currency_code: "eur",
-          description: `${sellerConfig.name} — a demo marketplace seller.`,
+          description: `${sellerConfig.name} is an independent seller based in ${sellerConfig.city}.`,
           logo: sellerLogo(sellerConfig.name),
           banner: sellerBanner(sellerConfig.name),
         },
