@@ -23,7 +23,7 @@ export function Button({
     "ui-label text-ui button-text disabled:bg-disabled disabled:text-disabled dark:bg-action-tertiary dark:hover:bg-action-tertiary-hover dark:active:bg-action-tertiary-pressed dark:disabled:bg-disabled"
 
   const variantClasses = {
-    filled: `bg-action text-action-on-primary hover:bg-action-hover active:bg-action-pressed ${
+    filled: `bg-graphite text-on-graphite hover:bg-graphite-raised active:bg-graphite-raised ${
       loading && "button-text-filled"
     }`,
     tonal:
