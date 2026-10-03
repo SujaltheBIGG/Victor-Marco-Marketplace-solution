@@ -117,7 +117,7 @@ const CartPaymentSection = ({
       <div className="mb-6 flex flex-row items-center justify-between">
         <Heading
           level="h2"
-          className="text-3xl-regular flex flex-row items-center items-baseline gap-x-2"
+          className="font-display text-h3 text-heading flex flex-row items-center items-baseline gap-x-2"
         >
           {!isOpen && paymentReady && <CheckCircleSolid />}
           Payment

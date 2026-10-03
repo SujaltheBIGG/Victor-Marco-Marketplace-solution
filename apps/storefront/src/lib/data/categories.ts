@@ -50,7 +50,7 @@ export const listCategories = async ({ query }: Partial<CategoriesProps> = {}) =
 export const getCategoryByHandle = async (categoryHandle: string) => {
   return (sdk.store.productCategories
     .query({
-      fields: 'id,name,handle,parent_category_id,*category_children',
+      fields: 'id,name,handle,parent_category_id,*parent_category,*category_children',
       handle: categoryHandle,
       include_descendants_tree: true,
       fetchOptions: {

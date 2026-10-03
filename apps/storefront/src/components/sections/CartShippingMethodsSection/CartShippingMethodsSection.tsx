@@ -184,7 +184,7 @@ const CartShippingMethodsSection: FC<ShippingProps> = ({ cart, availableShipping
       <div className="mb-6 flex flex-row items-center justify-between">
         <Heading
           level="h2"
-          className="text-3xl-regular flex flex-row items-baseline gap-x-2"
+          className="font-display text-h3 text-heading flex flex-row items-baseline gap-x-2"
         >
           {!isOpen && (cart.shipping_methods?.length ?? 0) > 0 && <CheckCircleSolid />}
           Delivery

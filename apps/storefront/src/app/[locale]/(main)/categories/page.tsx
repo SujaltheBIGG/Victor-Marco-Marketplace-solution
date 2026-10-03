@@ -1,7 +1,7 @@
 import { ProductListingSkeleton } from "@/components/organisms/ProductListingSkeleton/ProductListingSkeleton"
 import { Suspense } from "react"
 
-import { Breadcrumbs } from "@/components/atoms"
+import { PageBreadcrumbs } from "@/components/molecules/PageBreadcrumbs/PageBreadcrumbs"
 import { SearchProductsListing, ProductListing } from "@/components/sections"
 import isBot from "@/lib/helpers/isBot"
 import { headers } from "next/headers"
@@ -66,19 +66,21 @@ export async function generateMetadata({
 
 async function AllCategories({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>
+  searchParams: Promise<{ query?: string }>
 }) {
   const { locale } = await params
+  const { query } = await searchParams
+  const title = query ? `Results for “${query}”` : "All products"
 
   const ua = (await headers()).get("user-agent") || ""
   const bot = isBot(ua)
 
   const breadcrumbsItems = [
-    {
-      path: "/",
-      label: "All Products",
-    },
+    { label: "Home", href: "/" },
+    { label: query ? "Search" : "All products" },
   ]
 
   const headersList = await headers()
@@ -100,7 +102,7 @@ async function AllCategories({
   }))
 
   return (
-    <main className="container">
+    <main className="mx-auto w-full max-w-screen-xl px-4 py-6 sm:px-6">
       <Script
         id="ld-breadcrumbs-categories"
         type="application/ld+json"
@@ -130,11 +132,14 @@ async function AllCategories({
           }),
         }}
       />
-      <div className="hidden md:block mb-2">
-        <Breadcrumbs items={breadcrumbsItems} />
-      </div>
+      <PageBreadcrumbs
+        items={breadcrumbsItems}
+        currentClassName="ui-label text-eyebrow text-fg"
+      />
 
-      <h1 className="heading-xl uppercase">All Products</h1>
+      <h1 className="mb-8 mt-4 font-display text-display-xl font-normal text-heading">
+        {title}
+      </h1>
 
       <Suspense fallback={<div data-testid="all-categories-page-loading"><ProductListingSkeleton /></div>}>
         {bot ? (

@@ -155,7 +155,7 @@ const StripePaymentButton = ({
         disabled={disabled || notReady}
         onClick={handlePayment}
         loading={submitting}
-        className="w-full"
+        className="h-12 w-full !bg-cta !text-cta-foreground hover:!bg-cta-hover"
       >
         Place order
       </Button>
@@ -197,7 +197,7 @@ const ManualTestPaymentButton = ({ notReady }: { notReady: boolean }) => {
       <Button
         disabled={notReady}
         onClick={handlePayment}
-        className="w-full"
+        className="h-12 w-full !bg-cta !text-cta-foreground hover:!bg-cta-hover"
         loading={submitting}
       >
         Place order

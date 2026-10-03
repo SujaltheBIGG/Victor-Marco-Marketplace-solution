@@ -33,9 +33,9 @@ export async function retrieveCart(cartId?: string) {
     .query({
       $id: id,
       fields:
-        '*items,*region, *items.product, *items.variant, *items.variant.options,' +
-        '*items.thumbnail, *items.metadata, +items.total, *promotions, +shipping_methods.name, *items.offer, *items.offer.seller' +
-        '',
+        '*items,*region,*items.product,*items.variant,*items.variant.options,' +
+        '*items.thumbnail,*items.metadata,+items.total,*promotions,+shipping_methods.name,' +
+        '*items.offer,*items.offer.seller',
       fetchOptions: { headers, cache: 'no-cache' }
     })
     .then(({ cart }) => cart)
@@ -407,6 +407,11 @@ export async function placeOrder(cartId?: string) {
     ...(await getAuthHeaders())
   };
 
+  const countryCode =
+    (await retrieveCart(id))?.shipping_address?.country_code ||
+    process.env.NEXT_PUBLIC_DEFAULT_REGION ||
+    'de';
+
   const res = await sdk.store.carts.$id.complete
     .mutate({ $id: id, fetchOptions: { headers } })
     .then(data => ({ ok: true, error: null, data: data as any }))
@@ -420,10 +425,16 @@ export async function placeOrder(cartId?: string) {
     revalidatePath('/user/orders');
     removeCartId();
     // The completed cart splits into one order group (many per-seller orders).
-    // Send the shopper to the order-group detail page, which renders every
+    // Signed-in shoppers go to the order-group detail page, which renders every
     // child order + aggregated totals. `order_group.id` is always present;
     // `orders[0].id` is not (the complete route omits `orders` from its fields).
-    redirect(`/user/orders/${res.data.order_group.id}`);
+    // Order groups are customer-only, so guests get a confirmation page instead.
+    const groupId = res.data.order_group.id;
+    redirect(
+      'authorization' in headers
+        ? `/${countryCode}/user/orders/${groupId}`
+        : `/${countryCode}/order/confirmed?group=${encodeURIComponent(groupId)}`
+    );
   }
 
   return res;

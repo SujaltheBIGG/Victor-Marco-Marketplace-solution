@@ -3,7 +3,7 @@ import { getCategoryByHandle, collectCategorySubtreeIds } from "@/lib/data/categ
 import { Suspense } from "react"
 
 import type { Metadata } from "next"
-import { Breadcrumbs } from "@/components/atoms"
+import { PageBreadcrumbs } from "@/components/molecules/PageBreadcrumbs/PageBreadcrumbs"
 import { SearchProductsListing, ProductListing } from "@/components/sections"
 import { notFound } from "next/navigation"
 import isBot from "@/lib/helpers/isBot"
@@ -93,11 +93,16 @@ async function Category({
   const ua = (await headers()).get("user-agent") || ""
   const bot = isBot(ua)
 
+  const parentCategory = (
+    category as { parent_category?: { name: string; handle: string } | null }
+  ).parent_category
+
   const breadcrumbsItems = [
-    {
-      path: categoryHandle,
-      label: category.name,
-    },
+    { label: "Home", href: "/" },
+    ...(parentCategory
+      ? [{ label: parentCategory.name, href: `/categories/${parentCategory.handle}` }]
+      : []),
+    { label: category.name },
   ]
 
   const headersList = await headers()
@@ -120,7 +125,7 @@ async function Category({
   }))
 
   return (
-    <main className="container">
+    <main className="mx-auto w-full max-w-screen-xl px-4 py-6 sm:px-6">
       <Script
         id="ld-breadcrumbs-category"
         type="application/ld+json"
@@ -150,11 +155,14 @@ async function Category({
           }),
         }}
       />
-      <div className="hidden md:block mb-2">
-        <Breadcrumbs items={breadcrumbsItems} />
-      </div>
+      <PageBreadcrumbs
+        items={breadcrumbsItems}
+        currentClassName="ui-label text-eyebrow text-fg"
+      />
 
-      <h1 className="heading-xl uppercase">{category.name}</h1>
+      <h1 className="mb-8 mt-4 font-display text-display-xl font-normal text-heading">
+        {category.name}
+      </h1>
 
       <Suspense fallback={<div data-testid="category-page-loading"><ProductListingSkeleton /></div>}>
         {bot ? (

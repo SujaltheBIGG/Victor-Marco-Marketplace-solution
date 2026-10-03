@@ -1,16 +1,9 @@
 "use client"
 
 import { HttpTypes } from "@medusajs/types"
-import {
-  ProductsPagination,
-  ProductSearchSidebar,
-  ProductListingActiveFilters,
-} from "@/components/organisms"
-import {
-  ProductListingLoadingView,
-  ProductListingNoResultsView,
-  ProductListingProductsView,
-} from "@/components/molecules"
+import { ListingPagination, ListingSort } from "@/components/molecules/ListingControls/ListingControls"
+import { ListingFilters } from "@/components/organisms/ListingFilters/ListingFilters"
+import { ProductTile } from "@/components/organisms/ProductTile/ProductTile"
 import { useSearchParams } from "next/navigation"
 import { PRODUCT_LIMIT } from "@/const"
 import { ProductListingSkeleton } from "@/components/organisms/ProductListingSkeleton/ProductListingSkeleton"
@@ -21,6 +14,7 @@ import {
   type SearchFacets,
 } from "@/lib/data/products"
 import type { SortOptions } from "@/types/product"
+import { cn } from "@/lib/utils"
 
 const EMPTY_FACETS: SearchFacets = { attributes: {} }
 
@@ -59,10 +53,12 @@ export const SearchProductsListing = ({
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
-    getSearchFacets()
+    if (!locale) return
+    getSearchFacets({ countryCode: locale, category_id, collection_id })
       .then(setFacets)
       .catch(() => setFacets(EMPTY_FACETS))
-  }, [])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [locale, categoryKey, collection_id])
 
   const searchParamsKey = searchParams.toString()
   const attributesKey = useMemo(() => {
@@ -118,30 +114,43 @@ export const SearchProductsListing = ({
   const pages = Math.ceil(count / PRODUCT_LIMIT) || 1
 
   return (
-    <div className="min-h-[70vh]">
-      <div className="flex justify-between w-full items-center">
-        <div className="my-4 label-md">{`${count} listings`}</div>
-      </div>
-      <div className="hidden md:block">
-        <ProductListingActiveFilters />
-      </div>
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <aside className="md:col-span-1">
-          <ProductSearchSidebar facets={facets} />
-        </aside>
-        <div className="md:col-span-3 w-full flex flex-col">
-          {isLoading && <ProductListingLoadingView />}
-
-          {!isLoading && !products.length && <ProductListingNoResultsView />}
-
-          {!isLoading && products.length > 0 && (
-            <ProductListingProductsView products={products} />
-          )}
-
-          <div className="mt-auto">
-            <ProductsPagination pages={pages} />
-          </div>
+    <div
+      className="grid min-h-[50vh] gap-8 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10"
+      data-testid="product-listing"
+    >
+      <aside>
+        <ListingFilters facets={facets} />
+      </aside>
+      <div className="flex min-w-0 flex-col">
+        <div className="mb-4 flex items-center justify-between gap-4">
+          <p className="text-small text-muted" data-testid="listing-count">
+            <span className="font-semibold text-fg">{count}</span>{" "}
+            {count === 1 ? "product" : "products"}
+          </p>
+          <ListingSort />
         </div>
+        {!isLoading && !products.length ? (
+          <div className="flex flex-col items-center border border-border px-6 py-16 text-center">
+            <p className="font-display text-h3 text-heading">No products found</p>
+            <p className="mt-2 text-small text-muted">
+              Try removing a filter or searching for something else.
+            </p>
+          </div>
+        ) : (
+          <ul
+            className={cn(
+              "grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4",
+              isLoading && "opacity-60"
+            )}
+          >
+            {products.map((product) => (
+              <li key={product.id}>
+                <ProductTile product={product} />
+              </li>
+            ))}
+          </ul>
+        )}
+        <ListingPagination pages={pages} />
       </div>
     </div>
   )

@@ -9,9 +9,7 @@ import { sdk } from '../client';
 import { getAuthHeaders } from './cookies';
 import { CACHE_TAGS, getGlobalCacheOptions } from './cache-tags';
 import { getRegion, retrieveRegion } from './regions';
-
-const PRODUCT_LIST_FIELDS =
-  '*variants.calculated_price,+variants.inventory_quantity,*variants.options,*attribute_values,*attribute_values.attribute';
+import { PRODUCT_LIST_FIELDS } from './product-fields';
 
 export type SearchFacetBucket = { value: string; count: number };
 
@@ -31,27 +29,68 @@ type StoreProductAttribute = {
   values?: { name: string; rank?: number }[];
 };
 
-export const getSearchFacets = async (): Promise<SearchFacets> => {
-  const { product_attributes } = await (
-    sdk.store.productAttributes.query({
-      is_filterable: true,
-      limit: 100,
-      fields: 'handle,name,is_variant_axis,values.name,values.rank',
-      fetchOptions: { next: { revalidate: 300 } },
-    } as never) as unknown as Promise<{
-      product_attributes: StoreProductAttribute[];
-    }>
-  ).catch(() => ({ product_attributes: [] as StoreProductAttribute[] }));
+// Facet counts are computed from this many products in the current scope.
+const FACET_SAMPLE_LIMIT = 200;
+
+export const getSearchFacets = async ({
+  countryCode,
+  category_id,
+  collection_id,
+}: {
+  countryCode: string;
+  category_id?: string | string[];
+  collection_id?: string;
+}): Promise<SearchFacets> => {
+  const [{ product_attributes }, { response }] = await Promise.all([
+    (
+      sdk.store.productAttributes.query({
+        is_filterable: true,
+        limit: 100,
+        fields: 'handle,name,is_variant_axis,values.name,values.rank',
+        fetchOptions: { next: { revalidate: 300 } },
+      } as never) as unknown as Promise<{
+        product_attributes: StoreProductAttribute[];
+      }>
+    ).catch(() => ({ product_attributes: [] as StoreProductAttribute[] })),
+    listProducts({
+      countryCode,
+      category_id,
+      collection_id,
+      queryParams: {
+        limit: FACET_SAMPLE_LIMIT,
+        fields: 'id,variants.options.value,variants.options.option.title',
+      },
+    }),
+  ]);
+
+  // handle -> option value -> number of products carrying it
+  const counts = new Map<string, Map<string, number>>();
+  for (const product of response.products) {
+    const seen = new Set<string>();
+    for (const variant of product.variants ?? []) {
+      for (const option of variant.options ?? []) {
+        const handle = option.option?.title?.toLowerCase();
+        const key = `${handle}:${option.value}`;
+        if (!handle || seen.has(key)) continue;
+        seen.add(key);
+        const byValue = counts.get(handle) ?? new Map<string, number>();
+        byValue.set(option.value, (byValue.get(option.value) ?? 0) + 1);
+        counts.set(handle, byValue);
+      }
+    }
+  }
 
   const attributes: Record<string, SearchFacetBucket[]> = {};
   for (const attribute of product_attributes) {
-    attributes[attribute.handle] = (attribute.values ?? [])
+    const byValue = counts.get(attribute.handle);
+    const buckets = (attribute.values ?? [])
       .slice()
       .sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0))
-      .map((value) => ({
-        value: value.name,
-        count: 1,
-      }));
+      .map((value) => ({ value: value.name, count: byValue?.get(value.name) ?? 0 }))
+      .filter((bucket) => bucket.count > 0);
+    if (buckets.length) {
+      attributes[attribute.handle] = buckets;
+    }
   }
 
   return { attributes };

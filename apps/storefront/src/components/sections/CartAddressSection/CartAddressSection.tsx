@@ -58,7 +58,7 @@ export const CartAddressSection = ({
       <div className="flex flex-row items-center justify-between mb-6">
         <Heading
           level="h2"
-          className="flex flex-row text-3xl-regular gap-x-2 items-baseline items-center"
+          className="flex flex-row font-display text-h3 text-heading gap-x-2 items-baseline items-center"
         >
           {!isOpen && <CheckCircleSolid />} Shipping Address
         </Heading>
@@ -85,12 +85,8 @@ export const CartAddressSection = ({
               onChange={toggleSameAsBilling}
               cart={cart}
             />
-            <Button
-              className="mt-6"
-              data-testid="submit-address-button"
-              variant="tonal"
-            >
-              Save
+            <Button className="mt-6 h-12 px-8" data-testid="submit-address-button">
+              Continue
             </Button>
             <ErrorMessage
               error={message !== "success" && message}

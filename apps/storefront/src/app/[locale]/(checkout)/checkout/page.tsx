@@ -12,6 +12,7 @@ import { retrieveCart } from '@/lib/data/cart';
 import { retrieveCustomer } from '@/lib/data/customer';
 import { listCartShippingMethods } from '@/lib/data/fulfillment';
 import { listCartPaymentMethods } from '@/lib/data/payment';
+import { CheckoutSteps } from '@/components/molecules/CheckoutSteps/CheckoutSteps';
 
 export const metadata: Metadata = {
   title: 'Checkout',
@@ -42,9 +43,17 @@ async function CheckoutPageContent({}) {
 
   return (
     <PaymentWrapper cart={cart}>
-      <main className="container" data-testid="checkout-page">
-        <div className="grid gap-8 lg:grid-cols-11">
-          <div className="flex flex-col gap-4 lg:col-span-6" data-testid="checkout-steps-container">
+      <main className="mx-auto w-full max-w-screen-xl px-4 py-8 sm:px-6" data-testid="checkout-page">
+        <h1 className="font-display text-h1 font-normal text-heading lg:text-[2.5rem]">Checkout</h1>
+        <CheckoutSteps
+          completed={{
+            address: !!cart.shipping_address?.address_1,
+            delivery: (cart.shipping_methods?.length ?? 0) > 0,
+            payment: !!cart.payment_collection?.payment_sessions?.length,
+          }}
+        />
+        <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-start">
+          <div className="flex flex-col gap-4" data-testid="checkout-steps-container">
             <CartAddressSection
               cart={cart}
               customer={customer}
@@ -59,7 +68,7 @@ async function CheckoutPageContent({}) {
             />
           </div>
 
-          <div className="lg:col-span-5" data-testid="checkout-review-container">
+          <div className="lg:sticky lg:top-6" data-testid="checkout-review-container">
             <CartReview cart={cart} />
           </div>
         </div>
