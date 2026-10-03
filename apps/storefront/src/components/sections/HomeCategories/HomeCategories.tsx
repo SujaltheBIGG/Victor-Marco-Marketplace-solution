@@ -1,31 +1,46 @@
 import { Carousel } from "@/components/cells"
 import { CategoryCard } from "@/components/organisms"
 
-export const categories: { id: number; name: string; handle: string }[] = [
+export const categories: {
+  id: number
+  name: string
+  handle: string
+  image: string
+}[] = [
   {
     id: 1,
-    name: "Sneakers",
-    handle: "sneakers",
+    name: "Home and Living",
+    handle: "home-and-living",
+    image:
+      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=640&q=80",
   },
   {
     id: 2,
-    name: "Sandals",
-    handle: "sandals",
+    name: "Electronics",
+    handle: "electronics",
+    image:
+      "https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=640&q=80",
   },
   {
     id: 3,
-    name: "Boots",
-    handle: "boots",
+    name: "Fashion",
+    handle: "fashion",
+    image:
+      "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=640&q=80",
   },
   {
     id: 4,
-    name: "Sport",
-    handle: "sport",
+    name: "Beauty and Wellness",
+    handle: "beauty-and-wellness",
+    image:
+      "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=640&q=80",
   },
   {
     id: 5,
-    name: "Accessories",
-    handle: "accessories",
+    name: "Sports and Outdoors",
+    handle: "sports-and-outdoors",
+    image:
+      "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=640&q=80",
   },
 ]
 

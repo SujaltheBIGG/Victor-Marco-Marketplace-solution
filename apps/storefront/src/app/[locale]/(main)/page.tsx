@@ -1,15 +1,15 @@
-import {
-  BannerSection,
-  BlogSection,
-  Hero,
-  HomeCategories,
-  HomeProductSection,
-  ShopByStyleSection,
-} from "@/components/sections"
+import { HttpTypes } from "@medusajs/types"
+import { HomeCategoryTiles } from "@/components/sections/HomeCategoryTiles/HomeCategoryTiles"
+import { HomeHero } from "@/components/sections/HomeHero/HomeHero"
+import { HomeProductRail } from "@/components/sections/HomeProductRail/HomeProductRail"
+import { HomePromoBanner } from "@/components/sections/HomePromoBanner/HomePromoBanner"
+import { HomeUspStrip } from "@/components/sections/HomeUspStrip/HomeUspStrip"
 
 import type { Metadata } from "next"
 import { headers } from "next/headers"
 import Script from "next/script"
+import { listCategories } from "@/lib/data/categories"
+import { listProducts } from "@/lib/data/products"
 import { listRegions } from "@/lib/data/regions"
 import {
   buildHreflangAlternates,
@@ -43,9 +43,9 @@ export async function generateMetadata({
     locales,
   })
 
-  const title = "Home"
+  const title = "Shop Fleek"
   const description =
-    "Welcome to Mercur B2C Demo! Create a modern marketplace that you own and customize in every aspect with high-performance, fully customizable storefront."
+    "Discover home, technology, fashion, beauty, and outdoor finds from independent sellers on Fleek."
   const ogImage = "/B2C_Storefront_Open_Graph.png"
 
   return {
@@ -97,6 +97,29 @@ export async function generateMetadata({
   }
 }
 
+const RAIL_SIZE = 10
+
+const categoryTreeIds = (category: HttpTypes.StoreProductCategory) => [
+  category.id,
+  ...(category.category_children ?? []).map((child) => child.id),
+]
+
+const listRailProducts = async (
+  locale: string,
+  options: { order: string; categoryIds?: string[] }
+) => {
+  try {
+    const { response } = await listProducts({
+      countryCode: locale,
+      category_id: options.categoryIds,
+      queryParams: { limit: RAIL_SIZE, order: options.order },
+    })
+    return response.products
+  } catch {
+    return []
+  }
+}
+
 export default async function Home({
   params,
 }: {
@@ -113,15 +136,23 @@ export default async function Home({
     process.env.NEXT_PUBLIC_SITE_NAME ||
     "Mercur B2C Demo - Marketplace Storefront"
 
+  const { parentCategories } = await listCategories()
+  const featuredDepartments = parentCategories.slice(0, 3)
+
+  const [newProducts, ...departmentProducts] = await Promise.all([
+    listRailProducts(locale, { order: "-created_at" }),
+    ...featuredDepartments.map((category) =>
+      listRailProducts(locale, { order: "created_at", categoryIds: categoryTreeIds(category) })
+    ),
+  ])
+
+  const departmentRails = featuredDepartments.map((category, i) => ({
+    category,
+    products: departmentProducts[i],
+  }))
+
   return (
-    <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start text-primary">
-      <link
-        rel="preload"
-        as="image"
-        href="/images/hero/Image.jpg"
-        imageSrcSet="/images/hero/Image.jpg 700w"
-        imageSizes="(min-width: 1024px) 50vw, 100vw"
-      />
+    <main className="flex w-full flex-col text-fg">
       <Script
         id="ld-org"
         type="application/ld+json"
@@ -149,29 +180,25 @@ export default async function Home({
         }}
       />
 
-      <Hero
-        image="/images/hero/Image.jpg"
-        heading="Snag your style in a flash"
-        paragraph="Buy, sell, and discover pre-loved gems from the trendiest brands."
-        buttons={[
-          { label: "Buy now", path: "/categories" },
-          {
-            label: "Sell now",
-            path:
-              process.env.NEXT_PUBLIC_VENDOR_URL ||
-              "https://vendor.mercurjs.com",
-          },
-        ]}
+      <HomeHero />
+      <HomeCategoryTiles categories={parentCategories} />
+      <HomeProductRail
+        id="new"
+        heading="New on Fleek"
+        products={newProducts}
+        seeAllHref="/categories"
       />
-      <div className="px-4 lg:px-8 w-full">
-        <HomeProductSection heading="trending listings" locale={locale} home />
-      </div>
-      <div className="px-4 lg:px-8 w-full">
-        <HomeCategories heading="SHOP BY CATEGORY" />
-      </div>
-      <BannerSection />
-      <ShopByStyleSection />
-      <BlogSection />
+      <HomePromoBanner />
+      {departmentRails.map(({ category, products }) => (
+        <HomeProductRail
+          key={category.id}
+          id={category.handle}
+          heading={category.name}
+          products={products}
+          seeAllHref={`/categories/${category.handle}`}
+        />
+      ))}
+      <HomeUspStrip />
     </main>
   )
 }

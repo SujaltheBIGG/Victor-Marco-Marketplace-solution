@@ -70,6 +70,40 @@ export default {
         },
       },
       colors: {
+        bg: "var(--color-bg)",
+        surface: {
+          DEFAULT: "var(--color-surface)",
+          subtle: "var(--color-surface-subtle)",
+        },
+        border: {
+          DEFAULT: "var(--color-border)",
+          strong: "var(--color-border-strong)",
+        },
+        fg: {
+          DEFAULT: "var(--color-fg)",
+          secondary: "var(--color-fg-secondary)",
+        },
+        heading: "var(--color-heading)",
+        muted: "var(--color-muted)",
+        graphite: {
+          DEFAULT: "var(--color-graphite)",
+          raised: "var(--color-graphite-raised)",
+        },
+        "on-graphite": {
+          DEFAULT: "var(--color-on-graphite)",
+          muted: "var(--color-on-graphite-muted)",
+        },
+        accent: {
+          DEFAULT: "var(--color-accent-text)",
+          ink: "var(--color-accent-ink)",
+        },
+        cta: {
+          DEFAULT: "var(--color-cta)",
+          hover: "var(--color-cta-hover)",
+          foreground: "var(--color-cta-ink)",
+        },
+        success: "var(--color-success)",
+        rating: "var(--color-rating)",
         primary: "rgba(var(--content-primary))",
         secondary: "rgba(var(--content-secondary))",
         tertiary: "rgba(var(--content-tertiary))",
@@ -125,10 +159,31 @@ export default {
         },
         disabled: "rgba(var(--border-disabled))",
       },
+      fontFamily: {
+        display: ["Sora", "system-ui", "sans-serif"],
+        mono: ["Roboto Mono", "ui-monospace", "monospace"],
+      },
+      fontSize: {
+        "display-2xl": ["3.5rem", { lineHeight: "1.1", letterSpacing: "-0.02em" }],
+        "display-xl": ["2.5rem", { lineHeight: "1.2", letterSpacing: "-0.02em" }],
+        h1: ["2rem", { lineHeight: "1.3", letterSpacing: "-0.01em" }],
+        h2: ["1.5rem", { lineHeight: "1.4" }],
+        h3: ["1.25rem", { lineHeight: "1.4" }],
+        body: ["1rem", { lineHeight: "1.5" }],
+        small: ["0.875rem", { lineHeight: "1.5" }],
+        ui: ["0.875rem", { lineHeight: "1.5", letterSpacing: "0.04em" }],
+        eyebrow: ["0.75rem", { lineHeight: "1.5", letterSpacing: "0.04em" }],
+      },
+      maxWidth: {
+        "screen-xl": "1280px",
+      },
+      boxShadow: {
+        md: "0 8px 24px rgba(9, 9, 9, 0.12)",
+      },
       borderRadius: {
-        xs: "4px",
-        sm: "8px",
-        md: "16px",
+        xs: "0",
+        sm: "0",
+        md: "0",
         full: "1000px",
       },
       fill: {

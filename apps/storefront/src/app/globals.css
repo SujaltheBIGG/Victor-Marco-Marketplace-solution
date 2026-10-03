@@ -18,12 +18,90 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+@font-face {
+  font-family: "Sora";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("./fonts/sora-300.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Sora";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/sora-400.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Sora";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./fonts/sora-500.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Sora";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./fonts/sora-600.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Roboto Mono";
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+  src: url("./fonts/roboto-mono.ttf") format("truetype");
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #fbfbfb;
+  --color-border: #eeeeee;
+  --color-border-strong: #e2e2e2;
+  --color-fg: #090909;
+  --color-heading: #090909;
+  --color-muted: #737373;
+  --color-fg-secondary: #404040;
+  --color-graphite: #090909;
+  --color-graphite-raised: #161616;
+  --color-on-graphite: #ffffff;
+  --color-on-graphite-muted: rgba(255, 255, 255, 0.6);
+  --color-accent-text: #090909;
+  --color-accent-ink: #ffffff;
+  --color-cta: #eca43b;
+  --color-cta-hover: #cb8d33;
+  --color-cta-ink: #090909;
+  --color-success: #17803d;
+  --color-success-tint: #e6f2ea;
+  --color-warning: #a8670f;
+  --color-rating: #eca43b;
+}
+
 body {
-  font-family: "Funnel Display", sans-serif;
+  font-family: "Sora", system-ui, sans-serif;
+}
+
+.ui-label {
+  font-family: "Roboto Mono", ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 400;
+}
+
+.promo-scrim {
+  background: linear-gradient(
+    90deg,
+    rgba(8, 9, 11, 0.96),
+    rgba(8, 9, 11, 0.86) 42%,
+    rgba(8, 9, 11, 0.5) 72%,
+    rgba(8, 9, 11, 0.2)
+  );
 }
 
 /* Typography */

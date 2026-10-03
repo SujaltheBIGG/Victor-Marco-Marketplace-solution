@@ -14,8 +14,8 @@ export const LabeledInput = ({
   className,
   ...props
 }: LabeledInputProps) => (
-  <label className={cn("label-sm block", className)}>
-    <p className={cn(error && "text-negative")}>{label}</p>
+  <label className={cn("block", className)}>
+    <p className={cn("ui-label mb-2 text-eyebrow text-fg", error && "text-negative")}>{label}</p>
     <Input error={!!error} {...props} />
     {error && <p className="label-sm text-negative">{error.message}</p>}
   </label>
