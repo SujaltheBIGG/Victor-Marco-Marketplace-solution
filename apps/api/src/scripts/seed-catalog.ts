@@ -7,9 +7,20 @@ export type SeedCatalogItem = {
   title: string
   brand: string
   colorway: string
-  category: "Sandals" | "Sneakers" | "Boots" | "Sport" | "Accessories"
+  category:
+    | "Sandals"
+    | "Sneakers"
+    | "Boots"
+    | "Sport"
+    | "Accessories"
+    | "Home and Living"
+    | "Electronics"
+    | "Fashion"
+    | "Beauty and Wellness"
+    | "Sports and Outdoors"
   price: number
-  footwear: boolean
+  subcategory?: string
+  sized: boolean
   description: string
   images: string[]
 }
@@ -24,7 +35,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/meridian-twin-strap-buckle-sandal-1.png"
     ],
     "category": "Sandals",
-    "footwear": true,
+    "sized": true,
     "description": "Meridian Twin-Strap Buckle Sandal in Black - Regular/Wide."
   },
   {
@@ -36,7 +47,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/meridian-twin-strap-sandal-1.png"
     ],
     "category": "Sandals",
-    "footwear": true,
+    "sized": true,
     "description": "Meridian Twin-Strap Sandal in Pearl White - Narrow."
   },
   {
@@ -48,7 +59,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/meridian-clog-slide-1.png"
     ],
     "category": "Sandals",
-    "footwear": true,
+    "sized": true,
     "description": "Meridian Clog Slide in Anthracite."
   },
   {
@@ -60,7 +71,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/cloudpeak-golden-slide-1.png"
     ],
     "category": "Sandals",
-    "footwear": true,
+    "sized": true,
     "description": "Cloudpeak Golden Slide in Dark Sand."
   },
   {
@@ -72,7 +83,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/meridian-wire-buckle-clog-1.png"
     ],
     "category": "Sandals",
-    "footwear": true,
+    "sized": true,
     "description": "Meridian Wire Buckle Clog in Vintage Wood Roast."
   },
   {
@@ -84,7 +95,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/cloudpeak-golden-sandal-1.png"
     ],
     "category": "Sandals",
-    "footwear": true,
+    "sized": true,
     "description": "Cloudpeak Golden Sandal in Bay Fog."
   },
   {
@@ -98,7 +109,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/apex-pool-slides-3.png"
     ],
     "category": "Sandals",
-    "footwear": true,
+    "sized": true,
     "description": "Apex Pool Slides in Black."
   },
   {
@@ -110,7 +121,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/strive-mule-slides-1.png"
     ],
     "category": "Sandals",
-    "footwear": true,
+    "sized": true,
     "description": "Strive Mule Slides in Core Black Gum."
   },
   {
@@ -122,7 +133,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/nimbus-classic-clog-1.png"
     ],
     "category": "Sandals",
-    "footwear": true,
+    "sized": true,
     "description": "Nimbus Classic Clog in Pond."
   },
   {
@@ -134,7 +145,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/cloudpeak-starlet-sandal-1.png"
     ],
     "category": "Sandals",
-    "footwear": true,
+    "sized": true,
     "description": "Cloudpeak Starlet Sandal in Sand."
   },
   {
@@ -146,7 +157,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/cityline-canvas-high-top-1.png"
     ],
     "category": "Sneakers",
-    "footwear": true,
+    "sized": true,
     "description": "Cityline Canvas High Top in Black Denim."
   },
   {
@@ -158,7 +169,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/vantage-204-runner-1.png"
     ],
     "category": "Sneakers",
-    "footwear": true,
+    "sized": true,
     "description": "Vantage 204 Runner in Beige Brown."
   },
   {
@@ -170,7 +181,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/halcyon-sherpa-runner-1.png"
     ],
     "category": "Sneakers",
-    "footwear": true,
+    "sized": true,
     "description": "Halcyon Sherpa Runner in Cream."
   },
   {
@@ -182,7 +193,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/strive-rivalry-low-1.png"
     ],
     "category": "Sneakers",
-    "footwear": true,
+    "sized": true,
     "description": "Strive Rivalry Low in Ember Red."
   },
   {
@@ -194,7 +205,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/comet-star-icon-1.png"
     ],
     "category": "Sneakers",
-    "footwear": true,
+    "sized": true,
     "description": "Comet Star Icon in Olive Drab Camo."
   },
   {
@@ -206,7 +217,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/comet-star-1.png"
     ],
     "category": "Sneakers",
-    "footwear": true,
+    "sized": true,
     "description": "Comet Star in Brown Black."
   },
   {
@@ -218,7 +229,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/comet-star-icon-low-1.png"
     ],
     "category": "Sneakers",
-    "footwear": true,
+    "sized": true,
     "description": "Comet Star Icon Low in Green."
   },
   {
@@ -230,7 +241,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/cloudpeak-disc-slipper-1.png"
     ],
     "category": "Sneakers",
-    "footwear": true,
+    "sized": true,
     "description": "Cloudpeak Disc Slipper in Sand."
   },
   {
@@ -244,7 +255,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/vector-twilight-pump-3.png"
     ],
     "category": "Sneakers",
-    "footwear": true,
+    "sized": true,
     "description": "Vector Twilight Pump in Neon Green."
   },
   {
@@ -256,7 +267,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/velocity-trail-1000-runner-1.png"
     ],
     "category": "Sneakers",
-    "footwear": true,
+    "sized": true,
     "description": "Velocity Trail 1000 Runner in Light Blue Sapphire."
   },
   {
@@ -268,7 +279,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/strive-pro-mid-cut-firm-ground-cleats-1.png"
     ],
     "category": "Boots",
-    "footwear": true,
+    "sized": true,
     "description": "Strive Pro Mid-Cut Firm Ground Cleats in Aurora Blue Solar Yellow."
   },
   {
@@ -280,7 +291,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/cloudpeak-classic-mini-boot-1.png"
     ],
     "category": "Boots",
-    "footwear": true,
+    "sized": true,
     "description": "Cloudpeak Classic Mini Boot in Black."
   },
   {
@@ -292,7 +303,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/cloudpeak-ultra-mini-boot-1.png"
     ],
     "category": "Boots",
-    "footwear": true,
+    "sized": true,
     "description": "Cloudpeak Ultra Mini Boot in Hickory."
   },
   {
@@ -304,7 +315,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/cloudpeak-chukka-ii-boot-1.png"
     ],
     "category": "Boots",
-    "footwear": true,
+    "sized": true,
     "description": "Cloudpeak Chukka II Boot in Dusted Cocoa."
   },
   {
@@ -316,7 +327,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/cloudpeak-bow-boots-1.png"
     ],
     "category": "Boots",
-    "footwear": true,
+    "sized": true,
     "description": "Cloudpeak Bow Boots in Anemone."
   },
   {
@@ -328,7 +339,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/tundra-tall-waterproof-boots-1.png"
     ],
     "category": "Boots",
-    "footwear": true,
+    "sized": true,
     "description": "Tundra Tall Waterproof Boots in Quarry."
   },
   {
@@ -340,7 +351,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/cloudpeak-button-boots-1.png"
     ],
     "category": "Boots",
-    "footwear": true,
+    "sized": true,
     "description": "Cloudpeak Button Boots in Chocolate Brown."
   },
   {
@@ -354,7 +365,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/redwood-heritage-boot-3.png"
     ],
     "category": "Boots",
-    "footwear": true,
+    "sized": true,
     "description": "Redwood Heritage Boot in Wheat Nubuck."
   },
   {
@@ -366,7 +377,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/harlow-moccasin-boot-1.png"
     ],
     "category": "Boots",
-    "footwear": true,
+    "sized": true,
     "description": "Harlow Moccasin Boot in Grey."
   },
   {
@@ -378,7 +389,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/cloudpeak-summit-mid-boots-1.png"
     ],
     "category": "Boots",
-    "footwear": true,
+    "sized": true,
     "description": "Cloudpeak Summit Mid Boots in Chestnut Black Waterproof."
   },
   {
@@ -390,7 +401,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/strive-pro-fg-cleats-1.png"
     ],
     "category": "Sport",
-    "footwear": true,
+    "sized": true,
     "description": "Strive Pro FG Cleats in Aurora Black Platinum."
   },
   {
@@ -402,7 +413,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/strive-talon-pro-fg-cleats-1.png"
     ],
     "category": "Sport",
-    "footwear": true,
+    "sized": true,
     "description": "Strive Talon Pro FG Cleats in Midnight Navy."
   },
   {
@@ -414,7 +425,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/strive-taekwondo-trainers-1.png"
     ],
     "category": "Sport",
-    "footwear": true,
+    "sized": true,
     "description": "Strive Taekwondo Trainers in Silver Lilac."
   },
   {
@@ -426,7 +437,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/strive-talon-league-fg-cleats-1.png"
     ],
     "category": "Sport",
-    "footwear": true,
+    "sized": true,
     "description": "Strive Talon League FG Cleats in Blue Pink."
   },
   {
@@ -438,7 +449,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/strive-league-fg-mg-cleats-1.png"
     ],
     "category": "Sport",
-    "footwear": true,
+    "sized": true,
     "description": "Strive League FG/MG Cleats in Sky Blue."
   },
   {
@@ -450,7 +461,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/stride-drift-runner-1.png"
     ],
     "category": "Sport",
-    "footwear": true,
+    "sized": true,
     "description": "Stride Drift Runner in White Cobalt."
   },
   {
@@ -462,7 +473,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/strive-taekwondo-ballet-trainers-1.png"
     ],
     "category": "Sport",
-    "footwear": true,
+    "sized": true,
     "description": "Strive Taekwondo Ballet Trainers in Maroon."
   },
   {
@@ -474,7 +485,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/velocity-kinetic-runner-1.png"
     ],
     "category": "Sport",
-    "footwear": true,
+    "sized": true,
     "description": "Velocity Kinetic Runner in White Truffle Grey."
   },
   {
@@ -486,7 +497,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/velocity-motion-32-runner-1.png"
     ],
     "category": "Sport",
-    "footwear": true,
+    "sized": true,
     "description": "Velocity Motion 32 Runner in Black Graphite Grey."
   },
   {
@@ -498,7 +509,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/apex-cloud-runner-41-1.png"
     ],
     "category": "Sport",
-    "footwear": true,
+    "sized": true,
     "description": "Apex Cloud Runner 41 in White Turquoise Concord Black."
   },
   {
@@ -511,7 +522,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/ironforge-trucker-hat-2.png"
     ],
     "category": "Accessories",
-    "footwear": false,
+    "sized": false,
     "description": "Ironforge Trucker Hat in Honolulu."
   },
   {
@@ -524,7 +535,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/cottonwood-watermelon-pouch-2.png"
     ],
     "category": "Accessories",
-    "footwear": false,
+    "sized": false,
     "description": "Cottonwood Watermelon Pouch in Green."
   },
   {
@@ -537,7 +548,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/cottonwood-flag-wallet-2.png"
     ],
     "category": "Accessories",
-    "footwear": false,
+    "sized": false,
     "description": "Cottonwood Flag Wallet in Multicolor."
   },
   {
@@ -550,7 +561,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/cottonwood-flag-zip-wallet-2.png"
     ],
     "category": "Accessories",
-    "footwear": false,
+    "sized": false,
     "description": "Cottonwood Flag Zip Wallet in Multicolor."
   },
   {
@@ -563,7 +574,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/cottonwood-flag-pouch-2.png"
     ],
     "category": "Accessories",
-    "footwear": false,
+    "sized": false,
     "description": "Cottonwood Flag Pouch in Multicolor."
   },
   {
@@ -576,7 +587,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/union-standard-reversible-bucket-hat-2.png"
     ],
     "category": "Accessories",
-    "footwear": false,
+    "sized": false,
     "description": "Union Standard Reversible Bucket Hat in Black."
   },
   {
@@ -589,7 +600,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/cottonwood-classic-cap-2.png"
     ],
     "category": "Accessories",
-    "footwear": false,
+    "sized": false,
     "description": "Cottonwood Classic Cap in Purple."
   },
   {
@@ -602,7 +613,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/cottonwood-watermelon-wallet-2.png"
     ],
     "category": "Accessories",
-    "footwear": false,
+    "sized": false,
     "description": "Cottonwood Watermelon Wallet in Green."
   },
   {
@@ -615,7 +626,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/cottonwood-slogan-trucker-hat-2.png"
     ],
     "category": "Accessories",
-    "footwear": false,
+    "sized": false,
     "description": "Cottonwood Slogan Trucker Hat in Orange."
   },
   {
@@ -628,7 +639,7 @@ export const seedCatalog: SeedCatalogItem[] = [
       "https://cdn.jsdelivr.net/gh/mercurjs/mercur@main/static/cottonwood-meadow-trucker-cap-2.png"
     ],
     "category": "Accessories",
-    "footwear": false,
+    "sized": false,
     "description": "Cottonwood Meadow Trucker Cap in Yellow."
   }
 ]

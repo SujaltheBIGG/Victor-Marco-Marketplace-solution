@@ -118,6 +118,76 @@ const COPY: Record<SeedCatalogItem["category"], CategoryCopy> = {
     ],
     quote: "Small details that make a big difference.",
   },
+  "Home and Living": {
+    story:
+      "Useful pieces for making everyday spaces feel considered, comfortable, and personal.",
+    highlights: [
+      "Designed for everyday use",
+      "A versatile shape that works across different spaces",
+      "Thoughtful details with a clean finish",
+      "Selected from independent marketplace sellers",
+    ],
+    materials: ["Materials and finishes vary by item; see the seller's product details."],
+    fit: "Check the product dimensions and care details before ordering.",
+    care: ["Follow the care guidance provided by the seller."],
+    quote: "Good design earns its place in the everyday.",
+  },
+  Electronics: {
+    story:
+      "Practical technology selected for useful features, straightforward setup, and everyday routines.",
+    highlights: [
+      "Designed to fit into daily routines",
+      "Clear, practical controls",
+      "A considered balance of form and function",
+      "Sold by an independent marketplace seller",
+    ],
+    materials: ["Components and included accessories vary by item; check the seller's details."],
+    fit: "Review compatibility, included accessories, and specifications before ordering.",
+    care: ["Follow the setup, charging, and care instructions supplied with the product."],
+    quote: "Useful technology should feel easy to live with.",
+  },
+  Fashion: {
+    story:
+      "Easy-to-wear pieces from independent sellers, selected for everyday comfort and repeat use.",
+    highlights: [
+      "Versatile styling for daily wear",
+      "Comfortable shapes and considered details",
+      "Designed to pair with pieces you already own",
+      "Available from independent marketplace sellers",
+    ],
+    materials: ["Fabric and material details are listed by the seller."],
+    fit: "Check the seller's measurements and size guidance before ordering.",
+    care: ["Follow the care label and seller guidance for the specific item."],
+    quote: "A good everyday piece makes getting dressed simpler.",
+  },
+  "Beauty and Wellness": {
+    story:
+      "Everyday care and wellness finds from independent sellers, chosen to make routines feel a little more considered.",
+    highlights: [
+      "Easy to add to an everyday routine",
+      "Clear product details from the seller",
+      "A considered selection of independent labels",
+      "Check ingredients and usage guidance before purchase",
+    ],
+    materials: ["Ingredients and packaging details are provided by the seller."],
+    fit: "Review the product description and ingredient list to make sure it suits your needs.",
+    care: ["Use as directed and follow the storage guidance on the product."],
+    quote: "Small rituals can make everyday care feel more personal.",
+  },
+  "Sports and Outdoors": {
+    story:
+      "Practical gear for movement, fresh air, and the routines that help you feel your best.",
+    highlights: [
+      "Designed for regular use",
+      "Practical details for training or time outdoors",
+      "Easy to bring along on everyday plans",
+      "Sold by independent marketplace sellers",
+    ],
+    materials: ["Materials and specifications vary by item; see the seller's product details."],
+    fit: "Review the dimensions and activity guidance before ordering.",
+    care: ["Follow the cleaning and care instructions provided by the seller."],
+    quote: "The right gear makes it easier to get out there.",
+  },
 }
 
 const escapeHtml = (value: string) =>
@@ -144,7 +214,7 @@ export const buildProductDescription = (item: SeedCatalogItem): string => {
     `<h2>Materials</h2>`,
     list("ul", copy.materials),
     `<p>Colourway: <strong>${escapeHtml(item.colorway)}</strong>. Designed by <em>${escapeHtml(item.brand)}</em>.</p>`,
-    `<h3>Size and fit</h3>`,
+    `<h3>Product details</h3>`,
     `<p>${escapeHtml(copy.fit)}</p>`,
     `<h3>Care instructions</h3>`,
     list("ol", copy.care),

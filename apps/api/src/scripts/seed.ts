@@ -10,7 +10,7 @@ import {
   type CreateOfferDTO,
   type CreateProductDTO,
 } from "@mercurjs/types";
-import { seedCatalog } from "./seed-catalog";
+import { marketplaceSeedCatalog } from "./seed-marketplace-catalog";
 import { buildProductDescription } from "./seed-descriptions";
 import {
   approveSellerWorkflow,
@@ -246,11 +246,20 @@ export default async function seedDemoData({ container }: ExecArgs) {
 
   // Departments (roots) and their sub-categories; array order sets nav `rank`.
   const CATEGORY_TREE: Record<string, string[]> = {
-    Sandals: ["Slides", "Flip Flops", "Clogs"],
-    Sneakers: ["Low Top", "High Top", "Retro"],
-    Boots: ["Chelsea Boots", "Winter Boots", "Work Boots"],
-    Sport: ["Football", "Running", "Basketball"],
-    Accessories: ["Bags", "Headwear", "Wallets"],
+    Electronics: [
+      "Audio",
+      "Power and Charging",
+      "Computer Accessories",
+      "Mobile and Tablets",
+      "Gaming",
+      "Smart Home",
+      "Wearables",
+      "Cameras and Drones",
+    ],
+    "Home and Living": ["Furniture", "Home Decor", "Kitchen and Dining"],
+    Fashion: ["Clothing", "Shoes", "Bags", "Accessories"],
+    "Beauty and Wellness": ["Makeup"],
+    "Sports and Outdoors": ["Ball Sports", "Bats and Rackets", "Training Gear"],
   };
   const parentNames = Object.keys(CATEGORY_TREE);
   const childNames = Object.values(CATEGORY_TREE).flat();
@@ -306,7 +315,7 @@ export default async function seedDemoData({ container }: ExecArgs) {
   // Color/Condition to a single value each, so variant count stays size-driven.
   logger.info("Seeding global product attributes...");
 
-  const FOOTWEAR_SIZES = ["40", "41", "42", "43", "44", "45"];
+  const APPAREL_SIZES = ["XS", "S", "M", "L", "XL"];
   const COLOR_VALUES = [
     "Black",
     "White",
@@ -325,7 +334,7 @@ export default async function seedDemoData({ container }: ExecArgs) {
   const CONDITION_VALUES = ["New", "Like New", "Used"];
 
   const ATTRIBUTE_DEFS = [
-    { name: "Size", handle: "size", values: FOOTWEAR_SIZES },
+    { name: "Size", handle: "size", values: APPAREL_SIZES },
     { name: "Color", handle: "color", values: COLOR_VALUES },
     { name: "Condition", handle: "condition", values: CONDITION_VALUES },
   ];
@@ -434,11 +443,11 @@ export default async function seedDemoData({ container }: ExecArgs) {
 
   const SELLER_PASSWORD = "supersecret";
   const SELLER_CONFIGS = [
-    { name: "Sole Society", email: "seller@mercur.dev", first_name: "Demo", last_name: "Seller", city: "Berlin", country_code: "DE", address_1: "Alexanderplatz 1" },
-    { name: "Kickz Corner", email: "kickz@mercur.dev", first_name: "Kai", last_name: "Corner", city: "Amsterdam", country_code: "NL", address_1: "Damrak 12" },
-    { name: "Trailhead Outfitters", email: "trailhead@mercur.dev", first_name: "Tara", last_name: "Head", city: "Munich", country_code: "DE", address_1: "Marienplatz 3" },
-    { name: "Urban Step", email: "urbanstep@mercur.dev", first_name: "Uma", last_name: "Step", city: "Paris", country_code: "FR", address_1: "Rue de Rivoli 45" },
-    { name: "Peak & Pace", email: "peakpace@mercur.dev", first_name: "Piotr", last_name: "Pace", city: "Madrid", country_code: "ES", address_1: "Gran Via 8" },
+    { name: "Everyday Collective", email: "seller@mercur.dev", first_name: "Demo", last_name: "Seller", city: "Berlin", country_code: "DE", address_1: "Alexanderplatz 1" },
+    { name: "Makers Moss", email: "kickz@mercur.dev", first_name: "Kai", last_name: "Corner", city: "Amsterdam", country_code: "NL", address_1: "Damrak 12" },
+    { name: "Northline Goods", email: "trailhead@mercur.dev", first_name: "Tara", last_name: "Head", city: "Munich", country_code: "DE", address_1: "Marienplatz 3" },
+    { name: "Brightside Market", email: "urbanstep@mercur.dev", first_name: "Uma", last_name: "Step", city: "Paris", country_code: "FR", address_1: "Rue de Rivoli 45" },
+    { name: "Field & Form", email: "peakpace@mercur.dev", first_name: "Piotr", last_name: "Pace", city: "Madrid", country_code: "ES", address_1: "Gran Via 8" },
   ];
   const PRIMARY_SELLER_EMAIL = SELLER_CONFIGS[0].email;
 
@@ -526,7 +535,7 @@ export default async function seedDemoData({ container }: ExecArgs) {
           name: sellerConfig.name,
           email: sellerConfig.email,
           currency_code: "eur",
-          description: `${sellerConfig.name} — a demo marketplace footwear seller.`,
+          description: `${sellerConfig.name} — a demo marketplace seller.`,
           logo: sellerLogo(sellerConfig.name),
           banner: sellerBanner(sellerConfig.name),
         },
@@ -694,7 +703,7 @@ export default async function seedDemoData({ container }: ExecArgs) {
 
   logger.info("Seeding product data...");
 
-  const catalog = seedCatalog;
+  const catalog = marketplaceSeedCatalog;
 
   const slugify = (value: string) =>
     value
@@ -732,11 +741,11 @@ export default async function seedDemoData({ container }: ExecArgs) {
     const condition = conditionForIndex(index);
 
     const attributes = [
-      ...(item.footwear
+      ...(item.sized
         ? [
             {
               id: sizeAttr.id,
-              value_ids: FOOTWEAR_SIZES.map((size) =>
+              value_ids: APPAREL_SIZES.map((size) =>
                 valueId(sizeAttr, size)
               ).filter((id): id is string => Boolean(id)),
             },
@@ -756,10 +765,10 @@ export default async function seedDemoData({ container }: ExecArgs) {
       },
     ];
 
-    const variants = item.footwear
-      ? FOOTWEAR_SIZES.map((size) => ({
-          title: `EU ${size}`,
-          sku: `${skuBase}-EU${size}`,
+    const variants = item.sized
+      ? APPAREL_SIZES.map((size) => ({
+          title: size,
+          sku: `${skuBase}-${size}`,
           options: { Size: size, Color: color, Condition: condition },
         }))
       : [
@@ -772,10 +781,14 @@ export default async function seedDemoData({ container }: ExecArgs) {
 
     return {
       title: item.title,
-      category_ids: [nextChildId(item.category)],
+      category_ids: [
+        item.subcategory
+          ? catByName.get(item.subcategory)!.id
+          : nextChildId(item.category),
+      ],
       description: buildProductDescription(item),
       handle,
-      weight: item.footwear ? 1200 : 400,
+      weight: item.sized ? 1200 : 400,
       status: ProductStatus.PUBLISHED,
       thumbnail: images[0].url,
       images,
