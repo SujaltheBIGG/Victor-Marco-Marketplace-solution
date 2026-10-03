@@ -15,7 +15,6 @@ import { PRODUCT_DETAIL_FIELDS } from "@/lib/data/product-fields"
 import { listProducts } from "@/lib/data/products"
 import { getBuyboxWinner, rankOffers, StoreOffer } from "@/lib/helpers/buybox"
 import { isRichText, sanitizeRichText } from "@/lib/helpers/sanitize-rich-text"
-import { AdditionalAttributeProps } from "@/types/product"
 
 const COMPLIANCE = [
   {
@@ -30,12 +29,14 @@ const COMPLIANCE = [
 
 const sectionHeading = "font-display text-h2 font-normal text-heading"
 
-const groupSpecifications = (attributes: AdditionalAttributeProps[]) => {
+type AttributeValue = { id: string; name: string; attribute?: { name: string } | null }
+
+const groupSpecifications = (values: AttributeValue[]) => {
   const rows = new Map<string, string[]>()
-  for (const attribute of attributes) {
-    const name = attribute?.attribute?.name
-    if (!name || !attribute.value) continue
-    rows.set(name, [...(rows.get(name) ?? []), attribute.value])
+  for (const value of values) {
+    const name = value.attribute?.name
+    if (!name || !value.name) continue
+    rows.set(name, [...(rows.get(name) ?? []), value.name])
   }
   return [...rows.entries()]
 }
@@ -51,7 +52,7 @@ export const ProductDetailsPage = async ({
     countryCode: locale,
     queryParams: { handle: [handle], limit: 1, fields: PRODUCT_DETAIL_FIELDS },
   }).then(({ response }) => response.products[0])) as
-    | (HttpTypes.StoreProduct & { attribute_values?: AdditionalAttributeProps[] })
+    | (HttpTypes.StoreProduct & { product_attribute_values?: AttributeValue[] })
     | undefined
 
   if (!product) notFound()
@@ -74,7 +75,7 @@ export const ProductDetailsPage = async ({
 
   const storeOffers = offers as StoreOffer[]
   const chatSeller = getBuyboxWinner(rankOffers(storeOffers))?.seller
-  const specifications = groupSpecifications(product.attribute_values ?? [])
+  const specifications = groupSpecifications(product.product_attribute_values ?? [])
 
   const breadcrumbs: Crumb[] = [{ label: "Home", href: "/" }]
   if (category?.parent_category) {

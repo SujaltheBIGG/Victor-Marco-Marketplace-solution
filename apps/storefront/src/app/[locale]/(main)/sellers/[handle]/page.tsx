@@ -1,5 +1,6 @@
-import { SellerTabs } from "@/components/organisms"
-import { SellerPageHeader } from "@/components/sections"
+import { PageBreadcrumbs } from "@/components/molecules/PageBreadcrumbs/PageBreadcrumbs"
+import { SellerOffersListing } from "@/components/sections/SellerOffersListing/SellerOffersListing"
+import { SellerProfile } from "@/components/sections/SellerProfile/SellerProfile"
 import { retrieveCustomer } from "@/lib/data/customer"
 import { listRegions } from "@/lib/data/regions"
 import { getSellerByHandle } from "@/lib/data/seller"
@@ -79,19 +80,18 @@ export default async function SellerPage({
 
   const user = await retrieveCustomer()
 
-  const tab = "offers"
-
   if (!seller) {
     return null
   }
 
   return (
-    <main className="container">
-      <SellerPageHeader header seller={seller} user={user} />
-      <SellerTabs
-        tab={tab}
+    <main className="mx-auto w-full max-w-screen-xl px-4 py-6 sm:px-6">
+      <PageBreadcrumbs items={[{ label: "Home", href: "/" }, { label: seller.name }]} />
+      <div className="mt-6">
+        <SellerProfile seller={seller} user={user} />
+      </div>
+      <SellerOffersListing
         seller_id={seller.id}
-        seller_handle={seller.handle}
         locale={locale}
         page={page ? parseInt(page, 10) : 1}
       />

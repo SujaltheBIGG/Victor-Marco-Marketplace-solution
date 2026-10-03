@@ -1,8 +1,13 @@
-import { OfferCard, ProductsPagination } from "@/components/organisms"
-import { ProductListingNoResultsView } from "@/components/molecules"
+import { ListingPagination } from "@/components/molecules/ListingControls/ListingControls"
+import { ProductTileView } from "@/components/organisms/ProductTile/ProductTile"
 import { PRODUCT_LIMIT } from "@/const"
 import { listOffers } from "@/lib/data/offers"
-import type { StoreOffer } from "@/lib/helpers/buybox"
+import { getOfferAmount, StoreOffer } from "@/lib/helpers/buybox"
+import { convertToLocale } from "@/lib/helpers/money"
+
+// Offers are fetched in one page and grouped per product, so a seller with
+// several offers on one product shows a single tile at their lowest price.
+const SELLER_OFFER_LIMIT = 500
 
 export const SellerOffersListing = async ({
   seller_id,
@@ -13,33 +18,63 @@ export const SellerOffersListing = async ({
   locale: string
   page?: number
 }) => {
-  const currentPage = Math.max(page, 1)
-  const offset = (currentPage - 1) * PRODUCT_LIMIT
-
-  const { offers, count } = await listOffers({
+  const { offers } = await listOffers({
     sellerId: seller_id,
     countryCode: locale,
-    limit: PRODUCT_LIMIT,
-    offset,
+    limit: SELLER_OFFER_LIMIT,
   })
 
-  const pages = Math.ceil(count / PRODUCT_LIMIT) || 1
+  const byProduct = new Map<string, StoreOffer>()
+  for (const offer of offers as StoreOffer[]) {
+    if (!offer.product) continue
+    const current = byProduct.get(offer.product_id)
+    const amount = getOfferAmount(offer) ?? Number.POSITIVE_INFINITY
+    if (!current || amount < (getOfferAmount(current) ?? Number.POSITIVE_INFINITY)) {
+      byProduct.set(offer.product_id, offer)
+    }
+  }
+
+  const tiles = [...byProduct.values()]
+  const pages = Math.ceil(tiles.length / PRODUCT_LIMIT) || 1
+  const currentPage = Math.min(Math.max(page, 1), pages)
+  const visible = tiles.slice((currentPage - 1) * PRODUCT_LIMIT, currentPage * PRODUCT_LIMIT)
 
   return (
-    <div className="py-4" data-testid="seller-offers-listing">
-      <div className="my-4 label-md">{`${count} listings`}</div>
-      {offers.length === 0 ? (
-        <ProductListingNoResultsView />
+    <section className="mt-10" data-testid="seller-offers-listing">
+      <p className="mb-4 text-small text-muted">
+        <span className="font-semibold text-fg">{tiles.length}</span>{" "}
+        {tiles.length === 1 ? "product" : "products"} from this seller
+      </p>
+      {visible.length === 0 ? (
+        <div className="border border-border px-6 py-16 text-center">
+          <p className="font-display text-h3 text-heading">No products listed yet</p>
+        </div>
       ) : (
-        <>
-          <div className="flex flex-wrap gap-4" data-testid="seller-offers-list">
-            {(offers as StoreOffer[]).map((offer) => (
-              <OfferCard key={offer.id} offer={offer} locale={locale} />
-            ))}
-          </div>
-          <ProductsPagination pages={pages} />
-        </>
+        <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+          {visible.map((offer) => {
+            const amount = getOfferAmount(offer)
+            return (
+              <li key={offer.product_id}>
+                <ProductTileView
+                  href={`/products/${offer.product?.handle}`}
+                  title={offer.product?.title ?? "Product"}
+                  thumbnail={offer.product?.thumbnail}
+                  handle={offer.product?.handle}
+                  price={
+                    amount !== null
+                      ? convertToLocale({
+                          amount,
+                          currency_code: offer.calculated_price?.currency_code ?? "eur",
+                        })
+                      : null
+                  }
+                />
+              </li>
+            )
+          })}
+        </ul>
       )}
-    </div>
+      <ListingPagination pages={pages} />
+    </section>
   )
 }

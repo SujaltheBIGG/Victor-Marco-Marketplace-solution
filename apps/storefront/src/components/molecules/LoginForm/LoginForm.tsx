@@ -78,32 +78,29 @@ const Form = () => {
   const authMessage = getAuthMessage();
 
   return (
-    <main
-      className="container"
-      data-testid="login-page"
-    >
-      <div className="mx-auto mt-6 w-full max-w-xl space-y-4">
+    <main className="mx-auto w-full max-w-screen-xl px-4 py-16 sm:px-6" data-testid="login-page">
+      <div className="mx-auto w-full max-w-md">
+        <div className="mb-8 text-center">
+          <h1 className="font-display text-h2 font-normal text-heading">Your account</h1>
+          <p className="mt-2 text-body text-muted">
+            Sign in to see your orders, addresses and messages.
+          </p>
+        </div>
         {authMessage && (
           <Alert
             title={authMessage}
-            className="w-full"
+            className="mb-4 w-full"
             icon
             data-testid="login-auth-alert"
           />
         )}
-        <div
-          className="rounded-sm border p-4"
-          data-testid="login-form-container"
-        >
-          <h1 className="heading-md mb-8 uppercase text-primary">Log in</h1>
-          <form
-            onSubmit={handleSubmit(submit)}
-            data-testid="login-form"
-          >
+        <div className="border border-border bg-surface-subtle p-6" data-testid="login-form-container">
+          <h2 className="mb-6 font-display text-h2 font-normal text-heading">Sign in</h2>
+          <form onSubmit={handleSubmit(submit)} data-testid="login-form">
             <div className="space-y-4">
               <LabeledInput
-                label="E-mail"
-                placeholder="Your e-mail address"
+                label="Email"
+                placeholder="you@example.com"
                 error={
                   (errors.email as FieldError) ||
                   (isAuthError ? ({ message: '' } as FieldError) : undefined)
@@ -127,41 +124,34 @@ const Form = () => {
                 })}
               />
             </div>
-
+            <Button className="mt-6 h-12 w-full" disabled={isSubmitting} data-testid="login-submit-button">
+              Sign in
+            </Button>
+          </form>
+          <div className="mt-6 flex flex-col items-center gap-4">
             <Link
               href="/forgot-password"
-              className="label-md mt-4 block text-right uppercase text-action-on-secondary"
+              className="ui-label text-eyebrow text-fg hover:underline"
               data-testid="login-forgot-password-link"
             >
               Forgot your password?
             </Link>
-
-            <Button
-              className="mt-8 w-full uppercase"
-              disabled={isSubmitting}
-              data-testid="login-submit-button"
+            <Link
+              href="/register"
+              className="ui-label text-eyebrow text-fg hover:underline"
+              data-testid="login-register-link"
             >
-              Log in
-            </Button>
-          </form>
+              No account? Create one
+            </Link>
+          </div>
         </div>
-
-        <div className="rounded-sm border p-4">
-          <h2 className="heading-md mb-4 uppercase text-primary">
-            Don&apos;t have an account yet?
-          </h2>
-          <Link
-            href="/register"
-            data-testid="login-register-link"
-          >
-            <Button
-              variant="tonal"
-              className="mt-8 flex w-full justify-center uppercase"
-            >
-              Create account
-            </Button>
+        <p className="mt-4 text-center text-small text-fg-secondary">
+          You can also{" "}
+          <Link href="/cart" className="underline hover:text-fg">
+            check out as a guest
           </Link>
-        </div>
+          .
+        </p>
       </div>
     </main>
   );

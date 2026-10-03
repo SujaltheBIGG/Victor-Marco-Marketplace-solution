@@ -3,7 +3,7 @@ import { SellerDTO } from '@mercurjs/types';
 import { sdk } from '../client';
 
 const SELLER_FIELDS =
-  'id,name,handle,description,logo,banner,is_premium,metadata,created_at,email,phone';
+  'id,name,handle,description,logo,banner,is_premium,status,metadata,created_at,email,phone';
 
 export const getSellerByHandle = async (
   handle: string
