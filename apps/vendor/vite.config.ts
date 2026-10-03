@@ -31,6 +31,8 @@ export default defineConfig(({ mode }) => {
       react(),
       mercurDashboardPlugin({
         medusaConfigPath: '../api/medusa-config.ts',
+        name: 'Fleek',
+        logo: '/logo.svg',
         ...(backendUrl ? { backendUrl } : {}),
       }),
     ],
