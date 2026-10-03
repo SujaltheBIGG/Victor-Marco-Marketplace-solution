@@ -39,8 +39,12 @@ export async function retrieveCart(cartId?: string) {
       fetchOptions: { headers, cache: 'no-cache' }
     })
     .then(({ cart }) => cart)
-    .catch(error => {
-      console.error('Failed to retrieve cart', error);
+    .catch((error: unknown) => {
+      // The cart cookie can outlive its cart (e.g. after a database reset).
+      // Treat it as no cart; the next add to cart creates a new one.
+      if ((error as { status?: number })?.status !== 404) {
+        console.error('Failed to retrieve cart', error);
+      }
       return null;
     });
 }
