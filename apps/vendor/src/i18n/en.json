@@ -39,5 +39,8 @@
   },
   "register": {
     "hint": "Enter your details and create a password to set up your seller account."
+  },
+  "login": {
+    "hint": "Log in to your seller account. New stores can sign in once Fleek has approved them."
   }
 }
