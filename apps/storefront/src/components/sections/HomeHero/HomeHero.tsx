@@ -43,7 +43,7 @@ export const HomeHero = () => (
             <ArrowRight className="size-4" aria-hidden />
           </LocalizedClientLink>
           <a
-            href={process.env.NEXT_PUBLIC_VENDOR_URL || "https://vendor.mercurjs.com"}
+            href={process.env.NEXT_PUBLIC_VENDOR_URL || "http://localhost:7002"}
             className="ui-label inline-flex items-center bg-graphite px-6 py-3 text-on-graphite transition-colors hover:bg-graphite-raised"
             data-testid="home-hero-sell-link"
           >

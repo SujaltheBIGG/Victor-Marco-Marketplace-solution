@@ -444,13 +444,27 @@ export default async function seedDemoData({ container }: ExecArgs) {
 
   logger.info("Finished seeding global product attributes.");
 
-  const SELLER_PASSWORD = "supersecret";
+  const SELLER_PASSWORD = process.env.SEED_SELLER_PASSWORD || "supersecret";
   const SELLER_CONFIGS = [
-    { name: "Everyday Collective", email: "seller@mercur.dev", first_name: "Demo", last_name: "Seller", city: "Berlin", country_code: "DE", address_1: "Alexanderplatz 1" },
-    { name: "Makers Moss", email: "kickz@mercur.dev", first_name: "Kai", last_name: "Corner", city: "Amsterdam", country_code: "NL", address_1: "Damrak 12" },
-    { name: "Northline Goods", email: "trailhead@mercur.dev", first_name: "Tara", last_name: "Head", city: "Munich", country_code: "DE", address_1: "Marienplatz 3" },
-    { name: "Brightside Market", email: "urbanstep@mercur.dev", first_name: "Uma", last_name: "Step", city: "Paris", country_code: "FR", address_1: "Rue de Rivoli 45" },
-    { name: "Field & Form", email: "peakpace@mercur.dev", first_name: "Piotr", last_name: "Pace", city: "Madrid", country_code: "ES", address_1: "Gran Via 8" },
+    { name: "Everyday Collective", email: "everyday@fleek.test", first_name: "Ella", last_name: "Brandt", city: "Berlin", country_code: "DE", address_1: "Alexanderplatz 1" },
+    { name: "Makers Moss", email: "makersmoss@fleek.test", first_name: "Kai", last_name: "Jansen", city: "Amsterdam", country_code: "NL", address_1: "Damrak 12" },
+    { name: "Northline Goods", email: "northline@fleek.test", first_name: "Tara", last_name: "Huber", city: "Munich", country_code: "DE", address_1: "Marienplatz 3" },
+    { name: "Brightside Market", email: "brightside@fleek.test", first_name: "Uma", last_name: "Laurent", city: "Paris", country_code: "FR", address_1: "Rue de Rivoli 45" },
+    { name: "Field & Form", email: "fieldform@fleek.test", first_name: "Piotr", last_name: "Garcia", city: "Madrid", country_code: "ES", address_1: "Gran Via 8" },
+    // Optional extra store for a specific owner (e.g. a demo account handed to a client).
+    ...(process.env.SEED_EXTRA_SELLER_EMAIL
+      ? [
+          {
+            name: process.env.SEED_EXTRA_SELLER_NAME || "Demo Store",
+            email: process.env.SEED_EXTRA_SELLER_EMAIL,
+            first_name: process.env.SEED_EXTRA_SELLER_FIRST_NAME || "Demo",
+            last_name: process.env.SEED_EXTRA_SELLER_LAST_NAME || "Owner",
+            city: "Berlin",
+            country_code: "DE",
+            address_1: "Torstrasse 1",
+          },
+        ]
+      : []),
   ];
   const PRIMARY_SELLER_EMAIL = SELLER_CONFIGS[0].email;
 

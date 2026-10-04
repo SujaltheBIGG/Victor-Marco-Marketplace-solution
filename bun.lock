@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "mercur",
+      "name": "fleek-marketplace",
       "dependencies": {
         "@mercurjs/core": "workspace:*",
       },

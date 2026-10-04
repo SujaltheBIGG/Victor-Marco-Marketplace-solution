@@ -26,7 +26,7 @@ export const HomePromoBanner = () => (
           </p>
         </div>
         <a
-          href={process.env.NEXT_PUBLIC_VENDOR_URL || "https://vendor.mercurjs.com"}
+          href={process.env.NEXT_PUBLIC_VENDOR_URL || "http://localhost:7002"}
           className="ui-label inline-flex shrink-0 items-center gap-2 bg-on-graphite px-6 py-3 text-graphite transition-colors hover:bg-white/85"
           data-testid="home-promo-banner-link"
         >

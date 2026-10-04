@@ -1,5 +1,5 @@
 {
-  "name": "mercur",
+  "name": "fleek-marketplace",
   "private": true,
   "scripts": {
     "build": "turbo run build",

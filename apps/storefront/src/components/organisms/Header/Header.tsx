@@ -42,7 +42,7 @@ export const Header = async () => {
           </p>
           <nav aria-label="Utility" className="ui-label ml-auto flex items-center gap-4">
             <a
-              href={process.env.NEXT_PUBLIC_VENDOR_URL || "https://vendor.mercurjs.com"}
+              href={process.env.NEXT_PUBLIC_VENDOR_URL || "http://localhost:7002"}
               className={utilityLinkClass}
               data-testid="header-sell-link"
             >

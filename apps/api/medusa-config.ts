@@ -3,6 +3,10 @@ import { withMercur } from '@mercurjs/core'
 
 loadEnv(process.env.NODE_ENV || 'development', process.cwd())
 
+// In production the API serves the built admin and vendor panels itself
+// (/dashboard, /seller) so they share its origin; locally they run on Vite.
+const serveDashboards = process.env.SERVE_DASHBOARDS === 'true'
+
 const REDIS_URL = process.env.REDIS_URL || 'redis://localhost:6379'
 
 module.exports = withMercur({
@@ -25,17 +29,17 @@ module.exports = withMercur({
     {
       resolve: '@mercurjs/core/modules/admin-ui',
       options: {
-        appDir: '',
+        appDir: serveDashboards ? '../admin-test' : '',
         path: '/dashboard',
-        disable: true
+        disable: !serveDashboards
       }
     },
     {
       resolve: '@mercurjs/core/modules/vendor-ui',
       options: {
-        appDir: '',
+        appDir: serveDashboards ? '../vendor' : '',
         path: '/seller',
-        disable: true
+        disable: !serveDashboards
       }
     },
     {
